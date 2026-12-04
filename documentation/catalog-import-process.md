@@ -131,8 +131,8 @@ And before initiating the _pull request_, you must also update the `main-list/ma
       "fields": 
         {
           "description":  ".description",
-		  "discussion":   ".issueTracker",
-		  "documentation":  ".buildInstructions"
+    		  "discussion":   ".issueTracker",
+		      "documentation":  ".buildInstructions"
         }
     }
   ]
