@@ -72,7 +72,8 @@ Each repository should include metadata easing integration and publicity on a so
   - Repository URL
   - Autoevaluation using the list of criteria stated here
   - TODO: What more?
-* [ ] it uses codemeta format (https://codemeta.github.io/user-guide/) supported by Software Heritage & HAL (https://www.softwareheritage.org/2023/04/04/swhid-deposit-hal/)
+* [x] it uses codemeta format (https://codemeta.github.io/user-guide/) supported by Software Heritage & HAL (https://www.softwareheritage.org/2023/04/04/swhid-deposit-hal/)
+  - https://gitlab.inria.fr/solverstack/pastix/-/blob/master/codemeta.json
 
 ## API compatibility information
 
