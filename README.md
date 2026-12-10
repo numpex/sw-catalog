@@ -9,17 +9,7 @@ This repo centralizes the list of projects following the [NumPEx Software Integr
 1. Fork this repo and create a new branch
 2. Perform a self assesment of your software module with respect to the [NumPEx Software Guidelines](https://numpex-pc5.gitlabpages.inria.fr/tutorials/projects/guidelines/index.html)
 3. Record the result into a markdown file, named after the name of your software module (e.g. `my_module_name.md`) and add this file in the `self-assessment` folder of your fork
-4. Update `main-list/projets.json` in your fork, by adding an entry for each package you want to include in the NumPEx SW Catalog:
-~~~~json
-  {
-    "name": "My Super Software",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod\ntempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim\nveniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea\ncommodo consequat. Duis aute irure dolor in reprehenderit in voluptate\nvelit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat\ncupidatat non proident, sunt in culpa qui officia deserunt mollit anim id\nest laborum.\n",
-    "discussion": "https://example.com/discussion",
-    "documentation": "https://example.com/",
-    "guix_package": "https://example.com/guix",
-    "spack_package": "https://example.com/spack"
-  }
-~~~~
+4. Update `main-list/projets.json` in your fork, by adding an entry for each package you want to include in the NumPEx SW Catalog, following the [NumPEx SW catalog format](./documentation/catalog-format.md)
 5. Initiate a _pull request_ for your changes
 6. After screening and evaluation by NumPEx team, your software will be added into the catalog.
 
@@ -115,24 +105,26 @@ The projects are rendered with the following steps:
 .
 |
 ├── main-list
-│   ├── projects-schema.json           => JSON SCHEMA
-│   ├── mapping-schema.json            => JSON SCHEMA
-│   ├── projects-generated.json        => THE GENERATED CATALOG - DON'T TOUCH
-│   ├── mappings.json                  => INSTRUCTIONS FOR FETCHING FROM EXTERNAL JSON FILES - HUMAN EDITABLE
-│   └── projects.json                  => THE LIST OF PROJECTS - HUMAN EDITABLE
+│   ├── projects-schema.json             => JSON SCHEMA
+│   ├── mapping-schema.json              => JSON SCHEMA
+│   ├── valid-contributions-schema.json  => JSON SCHEMA
+│   ├── projects-generated.json          => THE GENERATED CATALOG - DON'T TOUCH
+│   ├── valid-contributions.json         => USED FOR VALIDATION OF CONTRIBUTIONS - DON'T TOUCH
+│   ├── mappings.json                    => INSTRUCTIONS FOR FETCHING FROM EXTERNAL JSON FILES - HUMAN EDITABLE
+│   └── projects.json                    => THE LIST OF PROJECTS - HUMAN EDITABLE
 |
-├── self-assessment                    => THE FOLDER CENTRALIZING SELF-ASSESSMENTS
+├── self-assessment                      => THE FOLDER CENTRALIZING SELF-ASSESSMENTS
 │   ├── some-sw-module.md
 │   └── another_module.md
 |
-├── scripts                            => THE FOLDER FOR SCRIPTS
+├── scripts                             => THE FOLDER FOR SCRIPTS
 |
-├── documentation                      => THE FOLDER FOR DOCUMENTATION
+├── documentation                       => THE FOLDER FOR DOCUMENTATION
 |
-├── docs                               => THE FOLDER FOR GITHUB PAGES DEPLOYMENT
+├── docs                                => THE FOLDER FOR GITHUB PAGES DEPLOYMENT
 |
 ├── .github
-│   └── workflows                      => CI WORKFLOWS
+│   └── workflows                       => CI WORKFLOWS
 |
 ├── README.md
 ````
