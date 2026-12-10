@@ -1,0 +1,38 @@
+{
+    "$schema": "./valid-contributions-schema.json",
+    "projects": [
+        {
+            "canonical": "exa-ma",
+            "workpackages": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+            "canonical": "exa-soft",
+            "workpackages": [1, 2, 3, 4, 5, 6]
+        },
+        {
+            "canonical": "exa-dost",
+            "workpackages": [1, 2, 3, 4]
+        },
+        {
+            "canonical": "exa-atow",
+            "workpackages": [1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+            "canonical": "exa-di",
+            "workpackages": [1, 2, 3, 4]
+        },
+        {
+            "canonical": "daimos"
+        },
+        {
+            "canonical": "sage-hpc"
+        },
+        {
+            "canonical": "koktails",
+            "workpackages": [0, 1, 2, 3, 4, 5]
+        },
+        {
+            "canonical": "astra"
+        }
+    ]
+}
