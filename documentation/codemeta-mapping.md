@@ -195,6 +195,6 @@ The following table presents the overall resulting mapping from CodeMeta file to
 | _Discussion_ | `."numpex-catalog:annotatedLink"[] \| select(.roleName == "numpex-catalog:discussion") \| .url` |
 | _Guix Package_ | `."numpex-catalog:annotatedLink"[] \| select(.roleName == "numpex-catalog:guix_package") \| .url` |
 | _Spack Package_ | `."numpex-catalog:annotatedLink"[] \| select(.roleName == "numpex-catalog:spack_package") \| .url` |
-| _NumPEx Contributions_ | `."numpex-catalog:contributions"[]` |
+| _NumPEx Contributions_ | `."numpex-catalog:contributions"` |
 
 [^1]: However, due to the lack of semantics associated with the individual URLs, we can hardly imagine any useful processing of the `relatedLink` property, except presenting all the links "in bulk" to the user. That was the main reason for introducing annotated links.
