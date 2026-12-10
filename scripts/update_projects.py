@@ -131,12 +131,16 @@ def run_jq(expr, json_data):
             capture_output=True,
             check=False
         )
+        stdout = proc.stdout.decode().strip()
+        # jq -e returns exit code 1 when the result is null.
+        if proc.returncode == 1 and stdout == "null":
+            return None
         if proc.returncode == 0:
-            value = json.loads(proc.stdout.decode())
+            value = json.loads(stdout)
             if value is not None and value != "":
                 return value
         else:
-            msg = proc.stderr.decode().strip() or proc.stdout.decode().strip()
+            msg = proc.stderr.decode().strip() or stdout
             log("warn", f"jq {expr} failed: {msg}")
     except FileNotFoundError:
         log("error", "jq not found. Please install jq or use pyjq.")
