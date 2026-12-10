@@ -12,11 +12,10 @@ How does it work ?
 
 - A specific configuration file called `main-list/mapping.json` defines for each project the location of the external JSON source to be fetched, and specifies how to map the metadata contained in this external source to NumPEx catalog properties.
 - A Python script (`update_projects.py`) is able to collect all the external metadata as defined in `mapping.json` and to update the `projects.json` file accordingly, either in-place or in a specified output file.
-- The CI system triggers this script at any change in either `mapping.json` or `projects.json` and also one time daily in order to capture potential changes in external JSON sources. Output is directed to the `projects-generated.json` file, which is the one used by [HTML renderer](https://numpex-pc5.gitlabpages.inria.fr/tutorials/projects/catalog/index.html) to visualise the NumPEx Catalaog.
+- The CI system triggers this script at any change in either `mapping.json` or `projects.json` and also one time daily in order to capture potential changes in external JSON sources. Output is directed to the `projects-generated.json` file, which is the one used by [HTML renderer](https://numpex-pc5.gitlabpages.inria.fr/tutorials/projects/catalog/index.html) to visualise the NumPEx Catalog.
 - Users wanting to add a new project into the SW Catalog can either:
-   1. edit the `mapping.json` file and run the script in-place to create an entry for the project into `projects.json`  - this suits very well the situation where all the catalog properties can be fetched from an external JSON source
-   2. create manually an entry for the project in `projects.json` and edit the `mapping.json` to configure future updates - this corresponds to the case where only some catalog properties can be fetched from an external source, whereas others have to be manually provided.
-
+   1. edit the `mapping.json` file and relies on CI to collect the metadata and generate the project entry into `projects-generated.json` - this suits very well the situation where all the catalog properties can be fetched from an external JSON source.
+   2. create manually an entry for the project in `projects.json` and edit the `mapping.json` to configure future updates - recommended in the case only some catalog properties can be fetched from an external source, whereas others have to be manually provided. Advanced users may alternatively choose to edit the `mapping.json` file, run the update script in-place to create an entry for the project into `projects.json` and then add the missing properties manually in `projects.json`. 
 
 The overall workflow is shown in the diagram below:
 ~~~~mermaid
@@ -64,6 +63,9 @@ This workflow ensures a good separation between human & machine edition :
 - `projects-generated.json` is only machine-edited by CI system
 
 The commit history of each file is kept clean and we have good separation between intentional changes and automatic updates.
+
+## Format of the `projects.json` and `projects-generated.json` files
+See [here](/documentation/catalog-format.md).
 
 ## Format of the `mapping.json` file
 
