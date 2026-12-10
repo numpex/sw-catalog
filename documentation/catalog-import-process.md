@@ -58,10 +58,11 @@ flowchart LR
 ~~~~
 
 This workflow ensures a good separation between human & machine edition :
-- `mapping.json` and `projects.json` are human-edited
-- `projects-generated.json` is only machine-edited by CI system
+- `mapping.json` and `projects.json` are edited by the people wanting to add or update a project in the catalog
+- `valid-contributions.json` is edited only by the maintainers of the catalog (to reflect evolutions of NumPEx project structure)
+- `projects-generated.json` is machine-edited by CI system
 
-The commit history of each file is kept clean and we have good separation between intentional changes and automatic updates.
+Thus the commit history of each file is kept clean and we have good separation between intentional changes and automatic updates.
 
 ## Format of the `projects.json` and `projects-generated.json` files
 See [here](/documentation/catalog-format.md).
