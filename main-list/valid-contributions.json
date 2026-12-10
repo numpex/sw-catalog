@@ -1,19 +1,24 @@
 {
   "projects": [
     {
-      "canonical": "exa-ma"
+      "canonical": "exa-ma",
+      "workpackages": [0, 1, 2, 3, 4, 5, 6, 7]
     },
     {
-      "canonical": "exa-soft"
+      "canonical": "exa-soft",
+      "workpackages": [1, 2, 3, 4, 5, 6]
     },
     {
-      "canonical": "exa-dost"
+      "canonical": "exa-dost",
+      "workpackages": [1, 2, 3, 4]
     },
     {
-      "canonical": "exa-atow"
+      "canonical": "exa-atow",
+      "workpackages": [1, 2, 3, 4, 5, 6, 7]
     },
     {
-      "canonical": "exa-di"
+      "canonical": "exa-di",
+      "workpackages": [1, 2, 3, 4]
     },
     {
       "canonical": "daimos"
@@ -22,7 +27,8 @@
       "canonical": "sage-hpc"
     },
     {
-      "canonical": "koktails"
+      "canonical": "koktails",
+      "workpackages": [0, 1, 2, 3, 4, 5]
     },
     {
       "canonical": "astra"

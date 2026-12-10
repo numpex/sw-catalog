@@ -82,7 +82,7 @@ An example of complete context would therefore look like this:
 
 Each contribution object shall contain the following property:
 
-- `project` — the canonical identifier of a NumPEx project, as defined in the central NumPEx project reference list. The identifier is case-insensitive: the catalog importer always convert it to lowercase before lookup.
+- `project` — the canonical identifier of a NumPEx project, as defined in the central NumPEx project reference list [`main-list/valid-contributions.json`](../main-list/valid-contributions.json). The identifier is case-insensitive: the catalog importer always convert it to lowercase before lookup.
 
 It may also contain:
 
