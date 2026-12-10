@@ -18,6 +18,27 @@
           }
         }
       ]
+    },
+    "contribution": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "description": "The canonical identifier of a NumPEx project.",
+          "type": "string"
+        },
+        "workpackages": {
+          "description": "The workpackage numbers associated with this contribution.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "project"
+      ]
     }
   },
   "type": "object",
@@ -53,6 +74,13 @@
           "spack_package": {
             "description": "A URL to the Spack package.",
             "$ref": "#/$defs/uriOrArray"
+          },
+          "contributions": {
+            "description": "NumPEx projects and workpackages associated with this software.",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/contribution"
+            }
           }
         },
         "required": [
