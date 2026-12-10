@@ -336,9 +336,9 @@ def load_contributions_reference(path):
                     raise ValueError(
                         f"workpackages for '{canonical}' must be an array"
                     )
-                if any(type(wp) is not int or wp < 1 for wp in workpackages):
+                if any(type(wp) is not int or wp < 0 for wp in workpackages):
                     raise ValueError(
-                        f"workpackages for '{canonical}' must contain positive integers"
+                        f"workpackages for '{canonical}' must contain non-negative integers"
                     )
                 if len(workpackages) != len(set(workpackages)):
                     raise ValueError(
@@ -407,11 +407,11 @@ def normalize_and_validate_contributions(projects, reference):
             if "workpackages" in contribution:
                 workpackages = contribution["workpackages"]
                 if not isinstance(workpackages, list) or any(
-                    type(wp) is not int or wp < 1 for wp in workpackages
+                    type(wp) is not int or wp < 0 for wp in workpackages
                 ):
                     log(
                         "error",
-                        f"{prefix}: 'workpackages' must be an array of positive integers."
+                        f"{prefix}: 'workpackages' must be an array of non-negative integers."
                     )
                     sys.exit(1)
                 if len(workpackages) != len(set(workpackages)):
