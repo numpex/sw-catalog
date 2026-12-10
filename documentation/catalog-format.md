@@ -20,7 +20,7 @@ Each object in the optional `contributions` array describes an association with 
 | Property | Type | Required | Description |
 |---|---|:---:|---|
 | `project` | String | Yes | Canonical identifier of the NumPEx project. |
-| `workpackages` | Array of positive integers | No | Workpackage numbers associated with the contribution. |
+| `workpackages` | Array of non-negative integers | No | Workpackage numbers associated with the contribution. |
 
 ## Example
 
