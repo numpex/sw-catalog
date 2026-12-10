@@ -123,18 +123,18 @@ def fetch(source: str, repo_root: str, strict=False):
 # jq utilities
 # ------------------------------------------------------------
 def run_jq(expr, json_data):
-    """Run jq expression on given JSON data."""
+    """Run jq expression and preserve the JSON type of its result."""
     try:
         proc = subprocess.run(
-            ["jq", "-er", expr],
+            ["jq", "-ce", expr],
             input=json_data.encode(),
             capture_output=True,
             check=False
         )
         if proc.returncode == 0:
-            val = proc.stdout.decode().strip()
-            if val.lower() not in ("null", ""):
-                return val
+            value = json.loads(proc.stdout.decode())
+            if value is not None and value != "":
+                return value
         else:
             msg = proc.stderr.decode().strip() or proc.stdout.decode().strip()
             log("warn", f"jq {expr} failed: {msg}")
@@ -286,6 +286,150 @@ def process_project_mapping(proj_cfg, existing_projects, args, repo_root):
             new_entry = {"name": name, **extracted}
             existing_projects.append(new_entry)
 
+
+# ------------------------------------------------------------
+# NumPEx contributions reference and normalization
+# ------------------------------------------------------------
+def load_contributions_reference(path):
+    """Load and validate the canonical NumPEx projects reference."""
+    try:
+        with open(path) as f:
+            data = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        log("error", f"Could not load contributions reference '{path}': {e}")
+        sys.exit(1)
+
+    if not isinstance(data, dict) or not isinstance(data.get("projects"), list):
+        log("error", "Contributions reference must be an object with a 'projects' array.")
+        sys.exit(1)
+
+    identifiers = {}
+    projects = {}
+
+    def register_identifier(identifier, canonical, kind):
+        if not isinstance(identifier, str) or not identifier.strip():
+            raise ValueError(f"{kind} identifier must be a non-empty string")
+        key = identifier.strip().lower()
+        if key in identifiers:
+            raise ValueError(
+                f"Identifier '{identifier}' conflicts with '{identifiers[key]}'"
+            )
+        identifiers[key] = canonical
+
+    try:
+        for index, entry in enumerate(data["projects"]):
+            if not isinstance(entry, dict):
+                raise ValueError(f"projects[{index}] must be an object")
+
+            canonical = entry.get("canonical")
+            if not isinstance(canonical, str) or not canonical.strip():
+                raise ValueError(f"projects[{index}].canonical must be a non-empty string")
+            canonical = canonical.strip()
+            if canonical != canonical.lower():
+                raise ValueError(
+                    f"Canonical identifier '{canonical}' must be lowercase"
+                )
+
+            workpackages = entry.get("workpackages")
+            if workpackages is not None:
+                if not isinstance(workpackages, list):
+                    raise ValueError(
+                        f"workpackages for '{canonical}' must be an array"
+                    )
+                if any(type(wp) is not int or wp < 1 for wp in workpackages):
+                    raise ValueError(
+                        f"workpackages for '{canonical}' must contain positive integers"
+                    )
+                if len(workpackages) != len(set(workpackages)):
+                    raise ValueError(
+                        f"workpackages for '{canonical}' contains duplicates"
+                    )
+
+            projects[canonical] = set(workpackages) if workpackages is not None else None
+            register_identifier(canonical, canonical, "Canonical")
+
+            aliases = entry.get("aliases", [])
+            if not isinstance(aliases, list):
+                raise ValueError(f"aliases for '{canonical}' must be an array")
+            for alias in aliases:
+                register_identifier(alias, canonical, "Alias")
+
+    except ValueError as e:
+        log("error", f"Invalid contributions reference: {e}")
+        sys.exit(1)
+
+    log("info", f"Loaded {len(projects)} NumPEx projects from {path}.")
+    return identifiers, projects
+
+
+def normalize_and_validate_contributions(projects, reference):
+    """Resolve contribution aliases and validate their workpackages."""
+    identifiers, reference_projects = reference
+
+    for software in projects:
+        if "contributions" not in software:
+            continue
+
+        name = software.get("name", "<unnamed>")
+        contributions = software["contributions"]
+        if not isinstance(contributions, list):
+            log("error", f"Contributions for '{name}' must be an array.")
+            sys.exit(1)
+
+        seen_projects = set()
+        for index, contribution in enumerate(contributions):
+            prefix = f"Contribution #{index + 1} for '{name}'"
+            if not isinstance(contribution, dict):
+                log("error", f"{prefix} must be an object.")
+                sys.exit(1)
+
+            project = contribution.get("project")
+            if not isinstance(project, str) or not project.strip():
+                log("error", f"{prefix} requires a non-empty 'project' string.")
+                sys.exit(1)
+
+            supplied_id = project.strip().lower()
+            canonical = identifiers.get(supplied_id)
+            if canonical is None:
+                log("error", f"{prefix}: unknown NumPEx project '{project}'.")
+                sys.exit(1)
+
+            if canonical in seen_projects:
+                log(
+                    "error",
+                    f"{prefix}: project '{canonical}' is contributed more than once "
+                    "(possibly through aliases)."
+                )
+                sys.exit(1)
+            seen_projects.add(canonical)
+            contribution["project"] = canonical
+
+            if "workpackages" in contribution:
+                workpackages = contribution["workpackages"]
+                if not isinstance(workpackages, list) or any(
+                    type(wp) is not int or wp < 1 for wp in workpackages
+                ):
+                    log(
+                        "error",
+                        f"{prefix}: 'workpackages' must be an array of positive integers."
+                    )
+                    sys.exit(1)
+                if len(workpackages) != len(set(workpackages)):
+                    log("error", f"{prefix}: duplicate workpackage numbers.")
+                    sys.exit(1)
+
+                allowed = reference_projects[canonical]
+                if allowed is not None:
+                    invalid = sorted(set(workpackages) - allowed)
+                    if invalid:
+                        log(
+                            "error",
+                            f"{prefix}: workpackages {invalid} are not defined for "
+                            f"NumPEx project '{canonical}'."
+                        )
+                        sys.exit(1)
+
+
 # ------------------------------------------------------------
 # Some utitility functions for  URL validation
 # ------------------------------------------------------------
@@ -408,6 +552,10 @@ def main():
     )
     parser.add_argument("mapping", help="Path to mapping JSON file")
     parser.add_argument("projects", help="Path to existing projects.json file")
+    parser.add_argument(
+        "contributions_ref",
+        help="Path to the valid-contributions.json NumPEx reference file"
+    )
     parser.add_argument("--schema", help="Optional validation schema")
     parser.add_argument("--strict", action="store_true", help="Exit on fetch/JSON errors")
     parser.add_argument("--fail-on-missing", action="store_true", help="Fail if jq field is missing")
@@ -441,9 +589,15 @@ def main():
     existing_projects = projects_data.get("projects", [])
     projects_cfg = mapping.get("projects", [])
 
+    # Load the mandatory NumPEx contributions reference
+    contributions_reference = load_contributions_reference(args.contributions_ref)
+
     # Apply updates
     for proj_cfg in projects_cfg:
         process_project_mapping(proj_cfg, existing_projects, args, repo_root)
+
+    # Normalize and validate NumPEx contributions before schema validation
+    normalize_and_validate_contributions(existing_projects, contributions_reference)
 
     # Schema validation
     if args.schema:
