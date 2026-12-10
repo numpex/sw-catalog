@@ -8,12 +8,6 @@ This document provides recommendations for creating a [CodeMeta](https://codemet
 
 Some NumPEx catalog fields can be populated directly from existing CodeMeta properties, while others, for which no direct CodeMeta property exists, are described using custom `numpex-catalog` properties:
 
-<<<<<<< HEAD
-> [!TIP]
-> Our [Codemeta creator](https://numpex.github.io/codemeta-creator/) tool can be used to easily generate Codemeta files adhering to the present convention from a webform.
-
-## Requirements on Codemeta file
-=======
 - `numpex-catalog:annotatedLink`, used to associate URLs with a specific role. Each entry is a structured object containing:
   - `url`: the link to the resource
   - `roleName`: a controlled vocabulary value indicating the type of resource (e.g., `numpex-catalog:guix_package`)
@@ -25,7 +19,6 @@ Following these conventions ensures that metadata for NumPEx projects is both hu
 > Our [CodeMeta creator](https://numpex.github.io/codemeta-creator/) tool can be used to easily generate CodeMeta files adhering to the present convention from a webform.
 
 ## Requirements on CodeMeta file
->>>>>>> 7b7bb87 (Update doc)
 
 ### 1. Context
 

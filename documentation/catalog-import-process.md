@@ -15,7 +15,7 @@ How does it work ?
 - The CI system triggers this script at any change in either `mapping.json` or `projects.json` and also one time daily in order to capture potential changes in external JSON sources. Output is directed to the `projects-generated.json` file, which is the one used by [HTML renderer](https://numpex-pc5.gitlabpages.inria.fr/tutorials/projects/catalog/index.html) to visualise the NumPEx Catalog.
 - Users wanting to add a new project into the SW Catalog can either:
    1. edit the `mapping.json` file and relies on CI to collect the metadata and generate the project entry into `projects-generated.json` - this suits very well the situation where all the catalog properties can be fetched from an external JSON source.
-   2. create manually an entry for the project in `projects.json` and edit the `mapping.json` to configure future updates - recommended in the case only some catalog properties can be fetched from an external source, whereas others have to be manually provided. Advanced users may alternatively choose to edit the `mapping.json` file, run the update script in-place to create an entry for the project into `projects.json` and then add the missing properties manually in `projects.json`. 
+   2. create manually an entry for the project in `projects.json` and edit the `mapping.json` to configure future updates - recommended in the case only some catalog properties can be fetched from an external source, whereas others have to be manually provided.
 
 The overall workflow is shown in the diagram below:
 ~~~~mermaid
@@ -25,12 +25,8 @@ flowchart LR
         M["Manual Edition"]
         A["projects.json"]
         F["mapping.json"]
-        Script["Update Script"]
         M --> A
         M --> F
-        A --> Script
-        F --> Script
-        Script --> A_updated["Updated projects.json (same file)"]
     end
 
     %% Step 2: CI Generation
@@ -53,13 +49,13 @@ flowchart LR
     end
 
     %% Overall flow
-    A_updated --> A_latest
+    A --> A_latest
+    F --> F2
     A_generated --> A_generated2
 ~~~~
 
 This workflow ensures a good separation between human & machine edition :
-- `mapping.json` is only human-edited
-- `projects.json` is either human-edited or updated by script, upon human request & under human supervision
+- `mapping.json` and `projects.json` are human-edited
 - `projects-generated.json` is only machine-edited by CI system
 
 The commit history of each file is kept clean and we have good separation between intentional changes and automatic updates.
