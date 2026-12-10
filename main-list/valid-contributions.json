@@ -1,31 +1,31 @@
 {
   "projects": [
     {
-      "canonical": "exa-ma",
+      "canonical": "exa-ma"
     },
     {
-      "canonical": "exa-soft",
+      "canonical": "exa-soft"
     },
     {
-      "canonical": "exa-dost",
+      "canonical": "exa-dost"
     },
     {
-      "canonical": "exa-atow",
+      "canonical": "exa-atow"
     },
     {
-      "canonical": "exa-di",
+      "canonical": "exa-di"
     },
     {
-      "canonical": "daimos",
+      "canonical": "daimos"
     },
     {
-      "canonical": "sage-hpc",
+      "canonical": "sage-hpc"
     },
     {
-      "canonical": "koktails",
+      "canonical": "koktails"
     },
     {
-      "canonical": "astra",
+      "canonical": "astra"
     }
   ]
 }
