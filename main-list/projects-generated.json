@@ -108,6 +108,13 @@
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/nmad/package.py"
     },
     {
+      "name": "OURANOS",
+      "description": "Ouranos is an open-source LGPLv3 C++20 library that provides a framework for handling unstructured meshes in a massively parallel environment, including mesh reading, partitioning, and migration. It offers a suite of MPI-aware services, including a testing framework, a benchmarking framework, a logging system, distributed hash tables, automatic ghost management with a user-defined number of layers, and automatic conversion between partitioned and distributed approaches.",
+      "discussion": "https://gitlab.inria.fr/jvanhare/ouranos/issues",
+      "documentation": "https://ouranos.readthedocs.io",
+      "guix_package": "https://codeberg.org/guix-science/guix-science"
+    },
+    {
       "description": "PDI supports loose coupling of simulation codes with data handling the simulation code is annotated in a library-agnostic way, libraries are used from the specification tree.",
       "discussion": "https://join.slack.pdi.dev/",
       "documentation": "https://pdi.dev/main/",
