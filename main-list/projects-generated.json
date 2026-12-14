@@ -39,6 +39,14 @@
       "spack_package": "https://packages.spack.io/package.html?name=py-deisa-dask"
     },
     {
+      "name": "Dyablo",
+      "description": "Dyablo is a performance portable adaptive mesh refinement framework for the simulation of astrophysical fluids with the finite volume method.",
+      "codeRepository": "https://github.com/Dyablo-HPC/Dyablo",
+      "documentation": "https://dyablo.readthedocs.io/en/latest/",
+      "discussion": "https://join.slack.com/t/dyablo/shared_invite/zt-4kjt5779u-UfGbSuJVZBQSkPDf0OXz3w",
+      "guix_package": "https://gitlab.inria.fr/numpex-pc5/guix-numpex/-/blob/master/modules/guix-numpex/packages/dyablo.scm"
+    },
+    {
       "name": "EZTrace",
       "description": "EZTrace is a tool that aims at generating automatically execution trace from HPC (High Performance Computing) programs. It generates execution trace files that can be interpreted by visualization tools such as ViTE.",
       "discussion": "https://discord.gg/5qKN9yjryy",
