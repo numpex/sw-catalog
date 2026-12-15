@@ -165,6 +165,13 @@
       "discussion": "https://github.com/hpc-maths/samurai/discussions",
       "documentation": "https://hpc-math-samurai.readthedocs.io/",
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/samurai/package.py"
+    },
+    {
+      "name": "scimba",
+      "description": "Scimba is a Python library that implements several Scientific Machine Learning (SciML) methods for PDE problems, as well as tools for hybrid numerical methods.",
+      "discussion": "https://gitlab.com/scimba/scimba/-/work_items",
+      "documentation": "https://www.scimba.org/docs/",
+      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/py_scimba/package.py"
     }
   ]
 }
