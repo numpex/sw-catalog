@@ -60,6 +60,11 @@
       "source": "https://gitlab.inria.fr/jvanhare/ouranos/-/raw/master/codemeta.json",
       "mappingRef": "https://numpex.github.io/sw-catalog/mappings/codemeta-v2-v3.json",
       "allow": "create"
+    },
+    {
+      "source": "https://gitlab.com/scimba/scimba/-/raw/main/codemeta.json",
+      "mappingRef": "https://numpex.github.io/sw-catalog/mappings/codemeta-v2-v3.json",
+      "allow": "create"
     }
   ]
 }
