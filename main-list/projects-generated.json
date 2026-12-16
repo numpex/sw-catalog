@@ -39,6 +39,14 @@
       "spack_package": "https://packages.spack.io/package.html?name=py-deisa-dask"
     },
     {
+      "name": "Dyablo",
+      "description": "Dyablo is a performance portable adaptive mesh refinement framework for the simulation of astrophysical fluids with the finite volume method.",
+      "codeRepository": "https://github.com/Dyablo-HPC/Dyablo",
+      "documentation": "https://dyablo.readthedocs.io/en/latest/",
+      "discussion": "https://join.slack.com/t/dyablo/shared_invite/zt-4kjt5779u-UfGbSuJVZBQSkPDf0OXz3w",
+      "guix_package": "https://gitlab.inria.fr/numpex-pc5/guix-numpex/-/blob/master/modules/guix-numpex/packages/dyablo.scm"
+    },
+    {
       "name": "EZTrace",
       "description": "EZTrace is a tool that aims at generating automatically execution trace from HPC (High Performance Computing) programs. It generates execution trace files that can be interpreted by visualization tools such as ViTE.",
       "discussion": "https://discord.gg/5qKN9yjryy",
@@ -86,7 +94,7 @@
     },
     {
       "name": "Melissa",
-      "description": "Melissa is a file-avoiding, fault-tolerant, and elastic framework designed for large-scale sensitivity analysis and large-scale deep surrogate training on supercomputers.",
+      "description": "Melissa is a file-avoiding, fault-tolerant, and elastic framework designed for large-scale deep surrogate training on supercomputers.",
       "discussion": "https://melissa.discourse.group/",
       "documentation": "https://melissa.gitlabpages.inria.fr/melissa",
       "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/melissa.scm",
@@ -108,20 +116,11 @@
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/nmad/package.py"
     },
     {
-      "description": "PDI supports loose coupling of simulation codes with data handling the simulation code is annotated in a library-agnostic way, libraries are used from the specification tree.",
-      "discussion": "https://join.slack.pdi.dev/",
-      "documentation": "https://pdi.dev/main/",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/pdi.scm",
-      "name": "PDI",
-      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/pdi/package.py"
-    },
-    {
-      "name": "PaStiX",
-      "description": "PaStiX is a sparse direct solver",
-      "discussion": "https://gitlab.inria.fr/solverstack/pastix/-/issues",
-      "documentation": "https://solverstack.gitlabpages.inria.fr/pastix/index.html",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/solverstack.scm",
-      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/pastix/package.py"
+      "name": "OURANOS",
+      "description": "Ouranos is an open-source LGPLv3 C++20 library that provides a framework for handling unstructured meshes in a massively parallel environment, including mesh reading, partitioning, and migration. It offers a suite of MPI-aware services, including a testing framework, a benchmarking framework, a logging system, distributed hash tables, automatic ghost management with a user-defined number of layers, and automatic conversion between partitioned and distributed approaches.",
+      "discussion": "https://gitlab.inria.fr/jvanhare/ouranos/issues",
+      "documentation": "https://ouranos.readthedocs.io",
+      "guix_package": "https://codeberg.org/guix-science/guix-science"
     },
     {
       "name": "Pallas",
@@ -131,12 +130,20 @@
       "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/eztrace.scm"
     },
     {
-      "name": "StarPU",
-      "description": "StarPU is a task-based runtime system for heterogeneous platforms coupling a performance modeling scheduler with a distributed shared-memory manager. It provides a framework for task scheduling on heterogeneous, accelerated platforms, together with an API for implementing various classes of scheduling algorithms. This scheduling framework jointly works with a distributed shared-memory manager to optimize task mappings and data transfers, and to overlap communications with computations.",
-      "discussion": "https://discord.gg/vKVJsuHB8U",
-      "documentation": "https://starpu.gitlabpages.inria.fr/doc.html",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/storm.scm",
-      "spack_package": "https://github.com/spack/spack-packages/tree/develop/repos/spack_repo/builtin/packages/starpu/package.py"
+      "name": "PaStiX",
+      "description": "PaStiX is a sparse direct solver",
+      "discussion": "https://gitlab.inria.fr/solverstack/pastix/-/issues",
+      "documentation": "https://solverstack.gitlabpages.inria.fr/pastix/",
+      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/solverstack.scm",
+      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/pastix/package.py"
+    },
+    {
+      "description": "PDI supports loose coupling of simulation codes with data handling the simulation code is annotated in a library-agnostic way, libraries are used from the specification tree.",
+      "discussion": "https://join.slack.pdi.dev/",
+      "documentation": "https://pdi.dev/main/",
+      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/pdi.scm",
+      "name": "PDI",
+      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/pdi/package.py"
     },
     {
       "name": "samurai",
@@ -144,6 +151,27 @@
       "discussion": "https://github.com/hpc-maths/samurai/discussions",
       "documentation": "https://hpc-math-samurai.readthedocs.io/",
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/samurai/package.py"
+    },
+    {
+      "name": "Scimba",
+      "description": "Scimba is a Python library that implements several Scientific Machine Learning (SciML) methods for PDE problems, as well as tools for hybrid numerical methods.",
+      "discussion": "https://gitlab.com/scimba/scimba/-/work_items",
+      "documentation": "https://www.scimba.org/docs/",
+      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/py_scimba/package.py"
+    },
+    {
+      "name": "SPM",
+      "description": "SPM (SParse Matrix package) is a scientific library providing portable shared- and distributed-memory operations for sparse matrices in CSC, CSR, and IJV formats.",
+      "discussion": "https://gitlab.inria.fr/solverstack/spm/-/issues",
+      "documentation": "https://solverstack.gitlabpages.inria.fr/spm/"
+    },
+    {
+      "name": "StarPU",
+      "description": "StarPU is a task-based runtime system for heterogeneous platforms coupling a performance modeling scheduler with a distributed shared-memory manager. It provides a framework for task scheduling on heterogeneous, accelerated platforms, together with an API for implementing various classes of scheduling algorithms. This scheduling framework jointly works with a distributed shared-memory manager to optimize task mappings and data transfers, and to overlap communications with computations.",
+      "discussion": "https://discord.gg/vKVJsuHB8U",
+      "documentation": "https://starpu.gitlabpages.inria.fr/doc.html",
+      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/storm.scm",
+      "spack_package": "https://github.com/spack/spack-packages/tree/develop/repos/spack_repo/builtin/packages/starpu/package.py"
     }
   ]
 }
