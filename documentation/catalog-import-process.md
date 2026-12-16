@@ -2,7 +2,7 @@
 
 ## Process Overview
 
-The NumPEx software catalog primarily consists in a `main-list/projects.json`  file containing a set of properties (e.g. description, link to documentation, to guix package...) for every project included in the catalog.
+The NumPEx software catalog primarily consists in a JSON file containing a set of properties (e.g. description, link to documentation, to guix package...) for every project included in the catalog.
 
 The Automatic Import & Update Process makes it possible, for given projects, to fetch these metadata (or a subset of these metadata) from external JSON sources, such as Codemeta files. The two objectives are:
 - to avoid duplicating the information for projects already having a JSON metadata file available
@@ -10,13 +10,13 @@ The Automatic Import & Update Process makes it possible, for given projects, to 
 
 How does it work ?
 
-- A specific configuration file called `main-list/mapping.json` defines for each project the location of the external JSON source to be fetched, and specifies how to map the metadata contained in this external source to NumPEx catalog properties.
-- A Python script (`update_projects.py`) is able to collect all the external metadata as defined in `mapping.json` and to update the `projects.json` file accordingly, either in-place or in a specified output file.
-- The CI system triggers this script at any change in either `mapping.json` or `projects.json` and also one time daily in order to capture potential changes in external JSON sources. Output is directed to the `projects-generated.json` file, which is the one used by [HTML renderer](https://numpex-pc5.gitlabpages.inria.fr/tutorials/projects/catalog/index.html) to visualise the NumPEx Catalaog.
+- The file `main-list/projects.json` defines a list of projects with associated properties
+- The file `main-list/mapping.json` defines some external JSON sources to be fetched, and specifies how to map the metadata contained in this external source to NumPEx catalog properties.
+- A Python script (`update_projects.py`) is able to collect all the external metadata as defined in `mapping.json` and to update the `projects.json` file accordingly, either in-place or in a specified output file. This script also consumes a configuration file called `main-list/valid-contributions.json`, that determines the acceptable values for the `contributions` property (see [format of the `projects.json` file](#format-of-the-projectsjson-and-projects-generatedjson-files)).
+- The CI system triggers this script at any change in either `mapping.json` or `projects.json` and also one time daily in order to capture potential changes in external JSON sources. Output is directed to the `projects-generated.json` file, which is the one used by [HTML renderer](https://numpex-pc5.gitlabpages.inria.fr/tutorials/projects/catalog/index.html) to visualise the NumPEx Catalog.
 - Users wanting to add a new project into the SW Catalog can either:
-   1. edit the `mapping.json` file and run the script in-place to create an entry for the project into `projects.json`  - this suits very well the situation where all the catalog properties can be fetched from an external JSON source
-   2. create manually an entry for the project in `projects.json` and edit the `mapping.json` to configure future updates - this corresponds to the case where only some catalog properties can be fetched from an external source, whereas others have to be manually provided.
-
+   1. edit the `mapping.json` file and relies on CI to collect the metadata and generate the project entry into `projects-generated.json` - this suits very well the situation where all the catalog properties can be fetched from an external JSON source.
+   2. create manually an entry for the project in `projects.json` and edit the `mapping.json` to configure future updates - recommended in the case only some catalog properties can be fetched from an external source, whereas others have to be manually provided.
 
 The overall workflow is shown in the diagram below:
 ~~~~mermaid
@@ -26,20 +26,18 @@ flowchart LR
         M["Manual Edition"]
         A["projects.json"]
         F["mapping.json"]
-        Script["Update Script"]
         M --> A
         M --> F
-        A --> Script
-        F --> Script
-        Script --> A_updated["Updated projects.json (same file)"]
     end
 
     %% Step 2: CI Generation
     subgraph Step2["CI System (on changes + daily)"]
         A_latest["projects.json"]
         F2["mapping.json"]
+        V["valid-contributions.json"]
         Script2["Update Script"]
         A_generated["projects-generated.json"]
+        V --> Script2
         A_latest --> Script2
         F2 --> Script2
         Script2 --> A_generated
@@ -54,16 +52,20 @@ flowchart LR
     end
 
     %% Overall flow
-    A_updated --> A_latest
+    A --> A_latest
+    F --> F2
     A_generated --> A_generated2
 ~~~~
 
 This workflow ensures a good separation between human & machine edition :
-- `mapping.json` is only human-edited
-- `projects.json` is either human-edited or updated by script, upon human request & under human supervision
-- `projects-generated.json` is only machine-edited by CI system
+- `mapping.json` and `projects.json` are edited by the people wanting to add or update a project in the catalog
+- `valid-contributions.json` is edited only by the maintainers of the catalog (to reflect evolutions of NumPEx project structure)
+- `projects-generated.json` is machine-edited by CI system
 
-The commit history of each file is kept clean and we have good separation between intentional changes and automatic updates.
+Thus the commit history of each file is kept clean and we have good separation between intentional changes and automatic updates.
+
+## Format of the `projects.json` and `projects-generated.json` files
+See [here](/documentation/catalog-format.md).
 
 ## Format of the `mapping.json` file
 
@@ -131,8 +133,8 @@ And before initiating the _pull request_, you must also update the `main-list/ma
       "fields": 
         {
           "description":  ".description",
-		  "discussion":   ".issueTracker",
-		  "documentation":  ".buildInstructions"
+    		  "discussion":   ".issueTracker",
+		      "documentation":  ".buildInstructions"
         }
     }
   ]
