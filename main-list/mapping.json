@@ -65,6 +65,11 @@
       "source": "https://gitlab.com/scimba/scimba/-/raw/main/codemeta.json",
       "mappingRef": "https://numpex.github.io/sw-catalog/mappings/codemeta-v2-v3.json",
       "allow": "create"
-    }
+    },
+    {
+	  "source": "https://gitlab.com/l_sim/bigdft-suite/-/raw/devel/codemeta.json",
+	  "mappingRef": "https://numpex.github.io/sw-catalog/mappings/codemeta-v2-v3.json",
+	  "allow": "create"
+	} 
   ]
 }
