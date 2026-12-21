@@ -70,6 +70,20 @@
       "source": "https://gitlab.com/l_sim/bigdft-suite/-/raw/devel/codemeta.json",
       "mappingRef": "https://numpex.github.io/sw-catalog/mappings/codemeta-v2-v3.json",
       "allow": "create"
+    },
+    {
+      "source": "https://gitlab.inria.fr/numpex-pc5/temporary/jerome-test/-/raw/main/codemeta.json",
+      "mappingRef": "https://numpex.github.io/sw-catalog/mappings/codemeta-v2-v3.json",
+      "allow": "create",
+      "fields": {
+        "name": ".name",
+        "description": ".description",
+        "discussion": ".\"numpex-catalog:annotatedLink\"[] | select(.roleName == \"numpex-catalog:discussion\") | .url",
+        "documentation": ".\"numpex-catalog:annotatedLink\"[] | select(.roleName == \"numpex-catalog:documentation\") | .url",
+        "guix_package": ".\"numpex-catalog:annotatedLink\"[] | select(.roleName == \"numpex-catalog:guix_package\") | .url",
+        "spack_package": ".\"numpex-catalog:annotatedLink\"[] | select(.roleName == \"numpex-catalog:spack_package\") | .url",
+        "contributions": ".\"numpex-catalog:contributions\""
+      }
     }
   ]
 }
