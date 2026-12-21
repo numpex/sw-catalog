@@ -654,7 +654,9 @@ def main():
     # Sort projects by name if requested
     if args.sort:
         try:
-            projects_data["projects"].sort(key=lambda p: p.get("name", ""))
+            projects_data["projects"].sort(
+                key=lambda p: (p.get("name") or "").casefold()
+            )
             log("info", "Projects sorted by name.")
         except Exception as e:
             log("error", f"Failed to sort projects: {e}")

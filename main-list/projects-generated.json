@@ -2,11 +2,11 @@
   "$schema": "./projects-schema.json",
   "projects": [
     {
-      "description": "BigDFT is a free software package, whose main program allows the total energy, charge density, and electronic structure of systems made of electrons and nuclei (molecules and periodic/crystalline solids) to be calculated within density functional theory (DFT), using pseudopotentials, and a wavelet basis.",
+      "name": "BigDFT",
+      "description": "A DFT massively parallel electronic structure code using a wavelet basis set.\nWavelets form a real space basis set distributed on an adaptive mesh (two\nlevels of resolution in  our implementation).",
       "discussion": "https://bigdft.org/index.html%3Fp=41.html",
       "documentation": "https://l_sim.gitlab.io/bigdft-suite/index.html",
       "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/chemistry.scm",
-      "name": "BigDFT",
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/bigdft_suite/package.py"
     },
     {
@@ -37,6 +37,14 @@
       "description": "DEISA is a library that enables real-time, scalable data analysis of HPC simulations by coupling MPI-based simulations with Dask-based analytics.",
       "guix_package": "https://codeberg.org/guix-science/guix-science/src/branch/master/guix-science/packages/python-xyz.scm",
       "spack_package": "https://packages.spack.io/package.html?name=py-deisa-dask"
+    },
+    {
+      "name": "Dyablo",
+      "description": "Dyablo is a performance portable adaptive mesh refinement framework for the simulation of astrophysical fluids with the finite volume method.",
+      "codeRepository": "https://github.com/Dyablo-HPC/Dyablo",
+      "documentation": "https://dyablo.readthedocs.io/en/latest/",
+      "discussion": "https://join.slack.com/t/dyablo/shared_invite/zt-4kjt5779u-UfGbSuJVZBQSkPDf0OXz3w",
+      "guix_package": "https://gitlab.inria.fr/numpex-pc5/guix-numpex/-/blob/master/modules/guix-numpex/packages/dyablo.scm"
     },
     {
       "name": "EZTrace",
@@ -108,12 +116,18 @@
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/nmad/package.py"
     },
     {
-      "description": "PDI supports loose coupling of simulation codes with data handling the simulation code is annotated in a library-agnostic way, libraries are used from the specification tree.",
-      "discussion": "https://join.slack.pdi.dev/",
-      "documentation": "https://pdi.dev/main/",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/pdi.scm",
-      "name": "PDI",
-      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/pdi/package.py"
+      "name": "OURANOS",
+      "description": "Ouranos is an open-source LGPLv3 C++20 library that provides a framework for handling unstructured meshes in a massively parallel environment, including mesh reading, partitioning, and migration. It offers a suite of MPI-aware services, including a testing framework, a benchmarking framework, a logging system, distributed hash tables, automatic ghost management with a user-defined number of layers, and automatic conversion between partitioned and distributed approaches.",
+      "discussion": "https://gitlab.inria.fr/jvanhare/ouranos/issues",
+      "documentation": "https://ouranos.readthedocs.io",
+      "guix_package": "https://codeberg.org/guix-science/guix-science"
+    },
+    {
+      "name": "Pallas",
+      "description": "Pallas is a state-of-the-art tracing format designed to help developers and researchers analyze the performance of parallel applications. Whether you're working with MPI, OpenMP, CUDA, or other parallel paradigms, Pallas is able to trace and analyze your application's behavior, even at larger scales. Pallas is a library offering a OTF2 interface, so that it can be used with any tracing tool relying on the OTF2 format.",
+      "discussion": "https://discord.gg/eKvVcRkMsH",
+      "documentation": "https://pallas.gitlabpages.inria.fr/pallas/",
+      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/eztrace.scm"
     },
     {
       "name": "PaStiX",
@@ -124,11 +138,26 @@
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/pastix/package.py"
     },
     {
-      "name": "Pallas",
-      "description": "Pallas is a state-of-the-art tracing format designed to help developers and researchers analyze the performance of parallel applications. Whether you're working with MPI, OpenMP, CUDA, or other parallel paradigms, Pallas is able to trace and analyze your application's behavior, even at larger scales. Pallas is a library offering a OTF2 interface, so that it can be used with any tracing tool relying on the OTF2 format.",
-      "discussion": "https://discord.gg/eKvVcRkMsH",
-      "documentation": "https://pallas.gitlabpages.inria.fr/pallas/",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/eztrace.scm"
+      "description": "PDI supports loose coupling of simulation codes with data handling the simulation code is annotated in a library-agnostic way, libraries are used from the specification tree.",
+      "discussion": "https://join.slack.pdi.dev/",
+      "documentation": "https://pdi.dev/main/",
+      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/pdi.scm",
+      "name": "PDI",
+      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/pdi/package.py"
+    },
+    {
+      "name": "samurai",
+      "description": "samurai (Structured Adaptive mesh and MUlti-Resolution based on Algebra of Intervals) is a header-only C++ library for numerical simulation on adaptive Cartesian meshes. Mesh adaptation methods come in several kinds: patch-based AMR, cell-based AMR, and cell-based or point-based multiresolution. Other open source libraries each cover one kind: AMReX for patch-based AMR, p4est and PABLO for cell-based adaptation.\n\nsamurai implements all of these methods on one data structure. The mesh is stored as intervals, and a set algebra on these intervals finds the subsets of cells that a numerical scheme works on.",
+      "discussion": "https://github.com/hpc-maths/samurai/discussions",
+      "documentation": "https://hpc-math-samurai.readthedocs.io/",
+      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/samurai/package.py"
+    },
+    {
+      "name": "Scimba",
+      "description": "Scimba is a Python library that implements several Scientific Machine Learning (SciML) methods for PDE problems, as well as tools for hybrid numerical methods.",
+      "discussion": "https://gitlab.com/scimba/scimba/-/work_items",
+      "documentation": "https://www.scimba.org/docs/",
+      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/py_scimba/package.py"
     },
     {
       "name": "SPM",
@@ -143,13 +172,6 @@
       "documentation": "https://starpu.gitlabpages.inria.fr/doc.html",
       "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/storm.scm",
       "spack_package": "https://github.com/spack/spack-packages/tree/develop/repos/spack_repo/builtin/packages/starpu/package.py"
-    },
-    {
-      "name": "samurai",
-      "description": "samurai (Structured Adaptive mesh and MUlti-Resolution based on Algebra of Intervals) is a header-only C++ library for numerical simulation on adaptive Cartesian meshes. Mesh adaptation methods come in several kinds: patch-based AMR, cell-based AMR, and cell-based or point-based multiresolution. Other open source libraries each cover one kind: AMReX for patch-based AMR, p4est and PABLO for cell-based adaptation.\n\nsamurai implements all of these methods on one data structure. The mesh is stored as intervals, and a set algebra on these intervals finds the subsets of cells that a numerical scheme works on.",
-      "discussion": "https://github.com/hpc-maths/samurai/discussions",
-      "documentation": "https://hpc-math-samurai.readthedocs.io/",
-      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/samurai/package.py"
     }
   ]
 }
