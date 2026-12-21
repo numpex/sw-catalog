@@ -59,7 +59,7 @@ jobs:
         run: |
           echo "Checking projects.json schema..."
           nix run nixpkgs#check-jsonschema -- \
-            --schemafile ./main-list/projects-schema.json ./main-list/projects.json
+            --schemafile ./main-list/projects-schema.json ./main-list/projects.json 
           echo "Checking uniqueness of names..."
           jq -e '
             [.projects[].name] as $names 
@@ -82,7 +82,7 @@ jobs:
           # At the moment we set conservative mode so that the pipeline will fail if something goes wrong
           OPTS="--strict --schema ./main-list/projects-schema.json"
           # Latter on we might be less conservative and accept some errors in case of scheduled updates (error mgt policy to be defined)
-          python ./scripts/update_projects.py ./main-list/mapping.json ./main-list/projects.json -o ./main-list/projects-generated.json --sort $OPTS
+          python ./scripts/update_projects.py ./main-list/mapping.json ./main-list/projects.json ./main-list/valid-contributions.json -o ./main-list/projects-generated.json --sort $OPTS
           diff ./main-list/projects.json ./main-list/projects-generated.json || :
 
       - name: 3️⃣ Validate generated catalog
