@@ -18,14 +18,6 @@
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/chameleon/package.py"
     },
     {
-      "name": "Composyx",
-      "description": "Composyx is a linear algebra C++ library focused on composability. Its purpose is to allow the user to express a large pannel of algorithms using a high-level interface to range from laptop prototypes to many node supercomputer parallel computations.",
-      "discussion": "https://gitlab.inria.fr/composyx/composyx/-/issues",
-      "documentation": "https://composyx.gitlabpages.inria.fr/composyx/",
-      "guix_package": "https://codeberg.org/guix-science/guix-science/src/branch/master/guix-science/packages/algebra.scm",
-      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/composyx/package.py"
-    },
-    {
       "name": "Damaris",
       "description": "Damaris is a middleware for asynchronous I/O, in situ data processing and visualization, targeting large-scale MPI-based HPC simulations.",
       "documentation": "https://project.inria.fr/damaris/documentation/",
@@ -86,21 +78,6 @@
       "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/hawen.scm?ref_type=heads"
     },
     {
-      "name": "IOPS",
-      "description": "A generic benchmark orchestration framework for automated parametric experiments.",
-      "discussion": "https://gitlab.inria.fr/lgouveia/iops/-/issues",
-      "documentation": "https://lgouveia.gitlabpages.inria.fr/iops/",
-      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/py_iops_benchmark/package.py"
-    },
-    {
-      "name": "Melissa",
-      "description": "Melissa is a file-avoiding, fault-tolerant, and elastic framework designed for large-scale deep surrogate training on supercomputers.",
-      "discussion": "https://melissa.discourse.group/",
-      "documentation": "https://melissa.gitlabpages.inria.fr/melissa",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/melissa.scm",
-      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/py_melissa_online/package.py"
-    },
-    {
       "description": "MojitO/S is An Open Source System, Energy and Network Monitoring Tools at the O/S level.",
       "discussion": "https://github.com/georges-da-costa/mojitOS/issues",
       "documentation": "https://gitlab.irit.fr/sepia-pub/mojitos",
@@ -114,28 +91,6 @@
       "name": "NewMadeleine",
       "guix_package": "https://hpc.guix.info/package/nmad-pukabi",
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/nmad/package.py"
-    },
-    {
-      "name": "OURANOS",
-      "description": "Ouranos is an open-source LGPLv3 C++20 library that provides a framework for handling unstructured meshes in a massively parallel environment, including mesh reading, partitioning, and migration. It offers a suite of MPI-aware services, including a testing framework, a benchmarking framework, a logging system, distributed hash tables, automatic ghost management with a user-defined number of layers, and automatic conversion between partitioned and distributed approaches.",
-      "discussion": "https://gitlab.inria.fr/jvanhare/ouranos/issues",
-      "documentation": "https://ouranos.readthedocs.io",
-      "guix_package": "https://codeberg.org/guix-science/guix-science"
-    },
-    {
-      "name": "Pallas",
-      "description": "Pallas is a state-of-the-art tracing format designed to help developers and researchers analyze the performance of parallel applications. Whether you're working with MPI, OpenMP, CUDA, or other parallel paradigms, Pallas is able to trace and analyze your application's behavior, even at larger scales. Pallas is a library offering a OTF2 interface, so that it can be used with any tracing tool relying on the OTF2 format.",
-      "discussion": "https://discord.gg/eKvVcRkMsH",
-      "documentation": "https://pallas.gitlabpages.inria.fr/pallas/",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/eztrace.scm"
-    },
-    {
-      "name": "PaStiX",
-      "description": "PaStiX is a sparse direct solver",
-      "discussion": "https://gitlab.inria.fr/solverstack/pastix/-/issues",
-      "documentation": "https://solverstack.gitlabpages.inria.fr/pastix/",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/guix-hpc/packages/solverstack.scm",
-      "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/pastix/package.py"
     },
     {
       "description": "PDI supports loose coupling of simulation codes with data handling the simulation code is annotated in a library-agnostic way, libraries are used from the specification tree.",
@@ -158,20 +113,6 @@
       "discussion": "https://gitlab.com/scimba/scimba/-/work_items",
       "documentation": "https://www.scimba.org/docs/",
       "spack_package": "https://github.com/spack/spack-packages/blob/develop/repos/spack_repo/builtin/packages/py_scimba/package.py"
-    },
-    {
-      "name": "SPM",
-      "description": "SPM (SParse Matrix package) is a scientific library providing portable shared- and distributed-memory operations for sparse matrices in CSC, CSR, and IJV formats.",
-      "discussion": "https://gitlab.inria.fr/solverstack/spm/-/issues",
-      "documentation": "https://solverstack.gitlabpages.inria.fr/spm/"
-    },
-    {
-      "name": "StarPU",
-      "description": "StarPU is a task-based runtime system for heterogeneous platforms coupling a performance modeling scheduler with a distributed shared-memory manager. It provides a framework for task scheduling on heterogeneous, accelerated platforms, together with an API for implementing various classes of scheduling algorithms. This scheduling framework jointly works with a distributed shared-memory manager to optimize task mappings and data transfers, and to overlap communications with computations.",
-      "discussion": "https://discord.gg/vKVJsuHB8U",
-      "documentation": "https://starpu.gitlabpages.inria.fr/doc.html",
-      "guix_package": "https://gitlab.inria.fr/guix-hpc/guix-hpc/-/blob/master/inria/storm.scm",
-      "spack_package": "https://github.com/spack/spack-packages/tree/develop/repos/spack_repo/builtin/packages/starpu/package.py"
     }
   ]
 }
